@@ -10,12 +10,12 @@ class Teachers extends Model
     /** @use HasFactory<\Database\Factories\TeachersFactory> */
     use HasFactory;
     protected $with = ['subject'];
-    protected $fillable =
-        [
-            'name',
-            'niy',
-            'subject_id'
-        ];
+    protected $fillable = [
+        'niy',
+        'name',
+        'subject_id',
+        'start_date',
+    ];
 
     public function subject()
     {

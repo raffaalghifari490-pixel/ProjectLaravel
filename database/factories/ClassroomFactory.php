@@ -15,11 +15,28 @@ class ClassroomFactory extends Factory
      *
      * @return array<string, mixed>
      */
-    public function definition(): array
-    {
-        return [
-            'name' => fake()->unique()->randomElement(['11 PPLG 1', '11 PPLG 3', '11 PPLG 6', '11 ANIMASI 1','11 ANIMASI 2', '11 DKV 1', '11 DKV 5', '12 PPLG 3', '11 ANIMASI 3', '11 ANIMASI 5']),
-            'major' => fake()->randomElement(['PPLG', 'DKV', 'ANIMASI'])
-        ];
-    }
+    
+public function definition(): array
+{
+    $classrooms = [
+        '11 PPLG 1' => 'PPLG',
+        '11 PPLG 3' => 'PPLG',
+        '11 PPLG 6' => 'PPLG',
+        '11 ANIMASI 1' => 'ANIMASI',
+        '11 ANIMASI 2' => 'ANIMASI',
+        '11 DKV 1' => 'DKV',
+        '11 DKV 5' => 'DKV',
+        '12 PPLG 3' => 'PPLG',
+        '11 ANIMASI 3' => 'ANIMASI',
+        '11 ANIMASI 5' => 'ANIMASI',
+    ];
+
+    $name = fake()->unique()->randomElement(array_keys($classrooms));
+
+    return [
+        'name' => $name,
+        'major' => $classrooms[$name],
+    ];
+}
+
 }

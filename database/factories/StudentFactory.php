@@ -20,12 +20,13 @@ class StudentFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'nis' =>fake()->randomNumber(5, true),
+            'nis' => fake()->randomNumber(5, true),
             // 'classroom'=> fake()->randomElement(['11 PPLG 1', '11 PPLG 2', '11PPLG 3']),
             // memanggil id dari tabel classroom secara otomatis di factory
-            'classroom_id' => Classroom::factory(),
+            'classroom_id' => Classroom::query()->inRandomOrder()->value('id')
+                ?? Classroom::factory(),
             'address' => fake()->address(),
-            'status' => fake() ->Boolean()
+            'status' => fake()->Boolean()
         ];
     }
 }

@@ -10,10 +10,9 @@ class Subjects extends Model
     /** @use HasFactory<\Database\Factories\SubjectsFactory> */
     use HasFactory;
     protected $table = 'subjects';
-    protected $fillable = 
-    [
-        'name'
-    ] ;
+    protected $fillable = [
+    'name',
+];
 
     public function teachers()
     {

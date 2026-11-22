@@ -26,13 +26,6 @@
 
                 <div class="grid grid-cols-1 gap-5">
 
-                    <!-- NIS -->
-                    <div>
-                        <label class="block mb-2 text-sm font-medium text-white">NIS</label>
-                        <input type="text" name="nis"
-                            class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                            placeholder="Enter NIS" required>
-                    </div>
 
                     <!-- Name -->
                     <div>
@@ -42,6 +35,13 @@
                             placeholder="Enter student name" required>
                     </div>
 
+                    <!-- NIS -->
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-white">NIS</label>
+                        <input type="text" name="nis"
+                            class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                            placeholder="Enter NIS" required>
+                    </div>
 
                     <!-- Classroom -->
                     <div>
@@ -55,42 +55,55 @@
                             <option value="">-- Pilih Kelas --</option>
 
                             @foreach ($classrooms as $classroom)
-                            <option value="{{ $classroom->id }}"
-                                {{ old('classroom_id') == $classroom->id ? 'selected' : '' }}>
-                                {{ $classroom->name }}
-                            </option>
+                                <option value="{{ $classroom->id }}" {{ old('classroom_id') == $classroom->id ? 'selected' : '' }}>
+                                    {{ $classroom->name }}
+                                </option>
                             @endforeach
 
                         </select>
                     </div>
 
-                    <!-- Address -->
+                    <!-- Status -->
                     <div>
-                        <label class="block mb-2 text-sm font-medium text-white">Address</label>
-                        <input type="text" name="address"
-                            class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
-                            placeholder="Enter address" required>
+                        <label for="status" class="block mb-2 text-sm font-medium text-white">
+                            Status
+                        </label>
+
+                        <select name="status" id="status" required
+                            class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <option value="">-- Pilih Status --</option>
+                            <option value="1">Active</option>
+                            <option value="0">Inactive</option>
+                        </select>
                     </div>
-
                 </div>
 
-                <!-- Buttons -->
-                <div class="flex gap-3 mt-7">
-
-                    <button type="submit"
-                        class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
-                        + Add Student
-                    </button>
-
-                    <button type="button" data-modal-hide="defaultModal"
-                        class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition">
-                        Cancel
-                    </button>
-
+                <!-- Address -->
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-white">Address</label>
+                    <input type="text" name="address"
+                        class="w-full p-3 rounded-lg bg-gray-700 border border-gray-600 text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                        placeholder="Enter address" required>
                 </div>
-
-            </form>
 
         </div>
+
+        <!-- Buttons -->
+        <div class="flex gap-3 mt-7">
+
+            <button type="submit" class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
+                + Add Student
+            </button>
+
+            <button type="button" data-modal-hide="defaultModal"
+                class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition">
+                Cancel
+            </button>
+
+        </div>
+
+        </form>
+
     </div>
+</div>
 </div>

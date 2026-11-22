@@ -10,13 +10,13 @@ class Student extends Model
     /** @use HasFactory<\Database\Factories\StudentFactory> */
     use HasFactory;
     
-    protected $with = ['classroom'];
-        protected $fillable = [
-            'name',
-            'nis',
-            'classrom_id',
-            'addres',
-        ];
+    protected $fillable = [
+        'name',
+        'nis',
+        'classroom_id',
+        'address',
+        'status',
+    ];
         
         public function classroom() //merelasikan ke id dari classroom
         {

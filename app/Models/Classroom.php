@@ -11,7 +11,10 @@ class Classroom extends Model
     use HasFactory;
     
     protected $table = 'classrooms';
-    protected $fillable = ['name', 'major'] ;
+    protected $fillable = [
+    'name',
+    'major',
+];
 
     public function students(){
         // hasMany => 1 classroom punya banyak student

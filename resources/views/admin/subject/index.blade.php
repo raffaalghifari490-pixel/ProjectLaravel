@@ -13,7 +13,8 @@
 
     <!-- Add Subjects -->
     <div class="mb-4">
-        <button type="button" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
+        <button type="button" data-modal-target="defaultModal" data-modal-toggle="defaultModal"
+            class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition">
             + Add Subjects
         </button>
     </div>
@@ -25,16 +26,9 @@
             <!-- Table Header -->
             <thead class="text-xs text-gray-300 uppercase bg-gray-700">
                 <tr>
-                    <th class="px-6 py-4">
-                        No
-                    </th>
-
-                    <th class="px-6 py-4">
-                        Name
-                    </th>
-                    <th class="px-6 py-4">
-                        Teacher list
-                    </th>
+                    <th class="px-6 py-4">No</th>
+                    <th class="px-6 py-4">Name</th>
+                    <th class="px-6 py-4">Teacher list</th>
                 </tr>
             </thead>
 
@@ -52,14 +46,16 @@
                     <td class="px-6 py-4 font-medium text-white">
                         {{ $subject->name }}
                     </td>
+
+                    <!-- Teacher List -->
                     <td class="px-6 py-4 font-medium text-white">
-                        {{ $subject->teachers->name }}
+                        {{ $subject->teachers->name ?? '-' }}
                     </td>
 
                 </tr>
                 @empty
                 <tr>
-                    <td colspan="2" class="px-6 py-4 text-center text-gray-400">
+                    <td colspan="3" class="px-6 py-4 text-center text-gray-400">
                         Belum ada data Subjects.
                     </td>
                 </tr>
@@ -68,5 +64,8 @@
 
         </table>
     </div>
+
+    <!-- Modal Add Subjects -->
+    @include('admin.subject.create')
 
 </x-admin.layout>

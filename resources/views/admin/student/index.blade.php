@@ -68,52 +68,53 @@
             <tbody>
 
                 @foreach ($students as $student)
-                <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
+                    <tr class="border-b border-gray-700 hover:bg-gray-700 transition">
 
-                    <!-- No -->
-                    <td class="px-6 py-4">
-                        {{ $loop->iteration }}
-                    </td>
-
-
-                    <!-- NIS -->
-                    <td class="px-6 py-4">
-                        {{ $student['nis'] }}
-                    </td>
+                        <!-- No -->
+                        <td class="px-6 py-4">
+                            {{ $loop->iteration }}
+                        </td>
 
 
-                    <!-- Name -->
-                    <td class="px-6 py-4 font-medium text-white">
-                        {{ $student['name'] }}
-                    </td>
+                        <!-- NIS -->
+                        <td class="px-6 py-4">
+                            {{ $student['nis'] }}
+                        </td>
 
 
-                    <!-- Classroom -->
-                    <td class="px-6 py-4">
-                        {{ $student->Classroom->name}}
-                    </td>
-
-                    <!-- Classroom -->
-                    <td class="px-6 py-4">
-                        {{ $student['address'] }}
-                    </td>
+                        <!-- Name -->
+                        <td class="px-6 py-4 font-medium text-white">
+                            {{ $student['name'] }}
+                        </td>
 
 
-                    <!-- Status -->
-                    <td class="px-6 py-4">
+                        <!-- Classroom -->
+                        <td class="px-6 py-4">
+                            {{ $student->Classroom->name}}
+                        </td>
 
-                        @if ($student->status == 1)
-                        <span class="px-3 py-1 text-sm font-medium text-green-400 bg-green-900 rounded-full">
-                            Active
-                        </span>
-                        @else
-                        <span class="px-3 py-1 text-sm font-medium text-red-400 bg-red-900 rounded-full">
-                            Inactive
-                        </span>
-                        @endif
+                        <!-- Classroom -->
+                        <td class="px-6 py-4">
+                            {{ $student['address'] }}
+                        </td>
 
-                    </td>
-                </tr>
+
+                        <!-- Status -->
+                        <td class="px-6 py-4">
+
+                            @if ($student->status == 1)
+                                <span class="px-3 py-1 text-sm font-medium text-green-400 bg-green-900 rounded-full">
+                                    Active
+                                </span>
+                            @else
+                                <span class="px-3 py-1 text-sm font-medium text-red-400 bg-red-900 rounded-full">
+                                    Inactive
+                                </span>
+                            @endif
+
+                        </td>
+
+                    </tr>
                 @endforeach
 
             </tbody>

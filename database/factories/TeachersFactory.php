@@ -20,7 +20,7 @@ class TeachersFactory extends Factory
     {
         return [
             'name' => fake()->name(),
-            'niy' => fake()->randomNumber(5, true),
+            'niy' => fake()->unique()->numerify('##########'),
             // 'subjects' => fake()->unique()->randomElement(['MTK', 'IPA','IPS', 'SEJARAH', 'B. INDO', 'B.JEPANG','INFORMATIKA','PAI', 'B.INGGRIS','B.JAWA']),
             'subject_id' => Subjects::factory(),
             'start_date' => fake()->date()

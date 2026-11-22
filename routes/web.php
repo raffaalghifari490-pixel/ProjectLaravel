@@ -27,21 +27,35 @@ Route::get('/layout', function () {
 // STUDENT
 Route::prefix('admin')->group(function () {
 
+    // STUDENT
     Route::get('/student', [StudentController::class, 'index'])
         ->name('admin.student.index');
 
     Route::post('/student', [StudentController::class, 'store'])
         ->name('admin.student.store');
 
+    // Teachers
+    Route::get('/teachers', [TeachersController::class, 'index'])
+        ->name('admin.teachers.index');
+    Route::post('/teachers', [TeachersController::class, 'store'])
+        ->name('admin.teachers.store');
+
+    // Classroom
+    Route::get('/classroom', [ClassroomController::class, 'index'])
+        ->name('admin.classroom.index');
+
+    Route::post('/classroom', [ClassroomController::class, 'store'])
+        ->name('admin.classroom.store');
+
+    // Subjects
+    Route::get('/subjects', [SubjectController::class, 'index'])
+        ->name('admin.subjects.index');
+
+    Route::post('/subjects', [SubjectController::class, 'store'])
+        ->name('admin.subjects.store');
 });
 
 // ROUTES LAIN
 Route::get('/admin/dashboard', [DashboardController::class, 'index']);
 
 Route::get('/admin/about', [AboutController::class, 'index']);
-
-Route::get('/admin/classroom', [ClassroomController::class, 'index']);
-
-Route::get('/admin/teachers', [TeachersController::class, 'index']);
-
-Route::get('/admin/subjects', [SubjectController::class, 'index']);
